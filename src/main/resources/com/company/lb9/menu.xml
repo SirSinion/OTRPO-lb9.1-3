@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="application" title="msg://com.company.lb9/menu.application.title" opened="true">
+        <item view="RecreationBase.list" title="msg://com.company.lb9.view.recreationbase/RecreationBaseListView.title"/>
+        <item view="TouristRoute.list" title="msg://com.company.lb9.view.touristroute/TouristRouteListView.title"/>
+        <item view="Tourist.list" title="msg://com.company.lb9.view.tourist/TouristListView.title"/>
+        <item view="User.list" title="msg://com.company.lb9.view.user/UserListView.title"/>
+    </menu>
+
+</menu-config>

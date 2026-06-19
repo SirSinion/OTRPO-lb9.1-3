@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://TouristDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="touristDc"
+                  class="com.company.lb9.entity.Tourist">
+            <fetchPlan extends="_base">
+                <property name="recreationBase" fetchPlan="_base"/>
+                <property name="routes" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="recreationBasesDc"
+                    class="com.company.lb9.entity.RecreationBase">
+            <fetchPlan extends="_base"/>
+            <loader>
+                <query>
+                    <![CDATA[select e from RecreationBase e order by e.name]]>
+                </query>
+            </loader>
+        </collection>
+        <collection id="availableRoutesDc"
+                    class="com.company.lb9.entity.TouristRoute">
+            <fetchPlan extends="_base"/>
+            <loader id="availableRoutesDl">
+                <query>
+                    <![CDATA[select e from TouristRoute e where e.recreationBase = :recreationBase order by e.routeNumber]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="touristDc">
+            <textField id="fullNameField" property="fullName"/>
+            <datePicker id="birthDateField" property="birthDate"/>
+            <textField id="visitedRouteCountField" property="visitedRouteCount"/>
+            <listBox id="recreationBaseField"
+                     itemsContainer="recreationBasesDc"
+                     label="msg://com.company.lb9.entity/Tourist.recreationBase"/>
+            <multiSelectComboBoxPicker id="routesField"
+                                       dataContainer="touristDc"
+                                       property="routes"
+                                       itemsContainer="availableRoutesDc"
+                                       label="msg://com.company.lb9.entity/Tourist.routes"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

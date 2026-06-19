@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://TouristRouteDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="touristRouteDc"
+                  class="com.company.lb9.entity.TouristRoute">
+            <fetchPlan extends="_base">
+                <property name="recreationBase" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="recreationBasesDc"
+                    class="com.company.lb9.entity.RecreationBase">
+            <fetchPlan extends="_base"/>
+            <loader>
+                <query>
+                    <![CDATA[select e from RecreationBase e order by e.name]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="touristRouteDc">
+            <textField id="routeNumberField" property="routeNumber"/>
+            <textField id="distanceKmField" property="distanceKm"
+                       label="msg://TouristRouteDetailView.distanceKmField.label"/>
+            <listBox id="recreationBaseField"
+                     itemsContainer="recreationBasesDc"
+                     label="msg://com.company.lb9.entity/TouristRoute.recreationBase"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

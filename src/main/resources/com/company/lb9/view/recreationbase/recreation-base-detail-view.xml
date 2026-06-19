@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://RecreationBaseDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="recreationBaseDc"
+                  class="com.company.lb9.entity.RecreationBase">
+            <fetchPlan extends="_base">
+                <property name="routes" fetchPlan="_base"/>
+                <property name="tourists" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader/>
+            <collection id="routesDc" property="routes"/>
+            <collection id="touristsDc" property="tourists"/>
+        </instance>
+    </data>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <formLayout id="form" dataContainer="recreationBaseDc">
+            <textField id="nameField" property="name"/>
+        </formLayout>
+
+        <details id="routesDetails" summaryText="msg://com.company.lb9.entity/RecreationBase.routes" opened="true">
+            <vbox>
+                <hbox id="routesButtonsPanel" classNames="buttons-panel">
+                    <button id="routesCreateButton" action="routesDataGrid.createAction"/>
+                    <button id="routesEditButton" action="routesDataGrid.editAction"/>
+                    <button id="routesRemoveButton" action="routesDataGrid.removeAction"/>
+                </hbox>
+                <dataGrid id="routesDataGrid" width="100%" minHeight="15em" dataContainer="routesDc">
+                    <actions>
+                        <action id="createAction" type="list_create"/>
+                        <action id="editAction" type="list_edit"/>
+                        <action id="removeAction" type="list_remove"/>
+                    </actions>
+                    <columns resizable="true">
+                        <column property="routeNumber"/>
+                        <column property="distanceKm"/>
+                    </columns>
+                </dataGrid>
+            </vbox>
+        </details>
+
+        <details id="touristsDetails" summaryText="msg://com.company.lb9.entity/RecreationBase.tourists" opened="true">
+            <vbox>
+                <hbox id="touristsButtonsPanel" classNames="buttons-panel">
+                    <button id="touristsCreateButton" action="touristsDataGrid.createAction"/>
+                    <button id="touristsEditButton" action="touristsDataGrid.editAction"/>
+                    <button id="touristsRemoveButton" action="touristsDataGrid.removeAction"/>
+                </hbox>
+                <dataGrid id="touristsDataGrid" width="100%" minHeight="15em" dataContainer="touristsDc">
+                    <actions>
+                        <action id="createAction" type="list_create"/>
+                        <action id="editAction" type="list_edit"/>
+                        <action id="removeAction" type="list_remove"/>
+                    </actions>
+                    <columns resizable="true">
+                        <column property="fullName"/>
+                        <column property="birthDate"/>
+                        <column property="visitedRouteCount"/>
+                    </columns>
+                </dataGrid>
+            </vbox>
+        </details>
+
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

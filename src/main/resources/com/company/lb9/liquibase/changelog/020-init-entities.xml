@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1" author="lb9">
+        <createTable tableName="RECREATION_BASE">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="VERSION" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="lb9">
+        <createTable tableName="TOURIST_ROUTE">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="VERSION" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ROUTE_NUMBER" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="DISTANCE_KM" type="double">
+                <constraints nullable="false"/>
+            </column>
+            <column name="RECREATION_BASE_ID" type="${uuid.type}">
+                <constraints foreignKeyName="FK_TOURIST_ROUTE_RECREATION_BASE"
+                             references="RECREATION_BASE(ID)"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="lb9">
+        <createTable tableName="TOURIST">
+            <column name="ID" type="${uuid.type}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="VERSION" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="FULL_NAME" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BIRTH_DATE" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VISITED_ROUTE_COUNT" type="int">
+                <constraints nullable="false"/>
+            </column>
+            <column name="RECREATION_BASE_ID" type="${uuid.type}">
+                <constraints foreignKeyName="FK_TOURIST_RECREATION_BASE"
+                             references="RECREATION_BASE(ID)"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="4" author="lb9">
+        <createTable tableName="TOURIST_ROUTE_LINK">
+            <column name="TOURIST_ID" type="${uuid.type}">
+                <constraints nullable="false"
+                             foreignKeyName="FK_TOURIST_ROUTE_LINK_TOURIST"
+                             references="TOURIST(ID)"/>
+            </column>
+            <column name="ROUTE_ID" type="${uuid.type}">
+                <constraints nullable="false"
+                             foreignKeyName="FK_TOURIST_ROUTE_LINK_ROUTE"
+                             references="TOURIST_ROUTE(ID)"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="5" author="lb9">
+        <addPrimaryKey tableName="TOURIST_ROUTE_LINK"
+                       columnNames="TOURIST_ID, ROUTE_ID"/>
+    </changeSet>
+
+</databaseChangeLog>
